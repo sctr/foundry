@@ -40,6 +40,7 @@ use Zenstruck\Foundry\Tests\Fixture\Entity\EdgeCases\RichDomainMandatoryRelation
 use Zenstruck\Foundry\Tests\Fixture\Factories\Entity\EdgeCases\MultipleMandatoryRelationshipToSameEntity;
 use Zenstruck\Foundry\Tests\Integration\RequiresORM;
 
+use function Zenstruck\Foundry\faker;
 use function Zenstruck\Foundry\Persistence\persistent_factory;
 
 /**
@@ -167,13 +168,17 @@ final class EdgeCasesRelationshipTest extends KernelTestCase
         $owningSideFactory = persistent_factory(ManyToOneWithParentAsId\OwningSide::class);
         $inverseSideFactory = persistent_factory(ManyToOneWithParentAsId\InverseSide::class);
 
-        $child = $owningSideFactory->create(['inverseSide' => $inverseSideFactory]);
+        $child = $owningSideFactory->create([
+            'inverseSide' => $inverseSideFactory,
+            'childName'   => faker()->name(),
+        ]);
 
         // child has same ID as parent
         $childId = $child->inverseSide->id;
 
-        $child = $this->entityManager->getRepository(ManyToOneWithParentAsId\OwningSide::class)->find($childId);
-        self::assertInstanceOf(ManyToOneWithParentAsId\OwningSide::class, $child);
+        $childEntity = $this->entityManager->getRepository(ManyToOneWithParentAsId\OwningSide::class)->find($childId);
+        self::assertInstanceOf(ManyToOneWithParentAsId\OwningSide::class, $childEntity);
+        self::assertSame($childEntity->childName, $child->childName);
 
         $owningSideFactory::assert()->count(1);
         $inverseSideFactory::assert()->count(1);

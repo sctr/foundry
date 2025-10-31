@@ -24,7 +24,7 @@ class OwningSide
 {
     #[ORM\Id]
     #[ORM\ManyToOne(cascade: ['persist'], inversedBy: 'owningSides')]
-    #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id')]
+    #[ORM\JoinColumn(name: 'parent_id', referencedColumnName: 'id', onDelete: 'cascade')]
     public InverseSide $inverseSide;
 
     #[ORM\Column(nullable: true)]

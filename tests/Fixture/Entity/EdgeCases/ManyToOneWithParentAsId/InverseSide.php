@@ -30,6 +30,9 @@ class InverseSide implements \Stringable
     #[ORM\Column(type: Types::INTEGER, options: ['unsigned' => true])]
     public ?int $id = null;
 
+    #[ORM\Column(nullable: true)]
+    public ?string $parentName = null;
+
     /** @var Collection<int,OwningSide> */
     #[ORM\OneToMany(targetEntity: OwningSide::class, mappedBy: 'inverseSide', cascade: ['persist'])]
     public Collection $owningSides;
