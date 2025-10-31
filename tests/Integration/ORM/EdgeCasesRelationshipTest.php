@@ -169,10 +169,10 @@ final class EdgeCasesRelationshipTest extends KernelTestCase
 
         $child = $owningSideFactory->create(['inverseSide' => $inverseSideFactory]);
 
-        // trigger refresh
-        $foo = $child->inverseSide->id;
+        // child has same ID as parent
+        $childId = $child->inverseSide->id;
 
-        $child = $this->entityManager->getRepository(ManyToOneWithParentAsId\OwningSide::class)->find($child->inverseSide);
+        $child = $this->entityManager->getRepository(ManyToOneWithParentAsId\OwningSide::class)->find($childId);
         self::assertInstanceOf(ManyToOneWithParentAsId\OwningSide::class, $child);
 
         $owningSideFactory::assert()->count(1);
